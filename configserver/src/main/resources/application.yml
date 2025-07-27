@@ -1,13 +1,33 @@
 spring:
-  application:
-      name: "configserver"
-  profiles:
-      active: native
-  cloud:
-      config:
-        server:
-          native:
-              search-locations: "classpath:/config"
+    application:
+        name: "configserver"
+    profiles:
+        active: native
+    cloud:
+        config:
+            server:
+                native:
+#                    search-locations: "classpath:/config"
+                    #search-locations: "file://"
+                git:
+                    uri: "https://github.com/eazybytes/eazybytes-config.git"
+                    default-label: main
+                    timeout: 5
+                    clone-on-start: false
+                    force-pull: true
+                    # create webhooks on GitHub settings
+                    # to test with local: use hookdeck
+    rabbitmq:
+        host: "localhost"
+        port: 5672
+        username: "guest"
+        password: "guest"
 
 server:
     port: 8071
+
+management:
+    endpoint:
+        web:
+            exposure:
+                include: "*" # expose all actuator endpoints

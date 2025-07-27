@@ -18,5 +18,18 @@ spring:
         hibernate:
             ddl-auto: update
         show-sql: true
+    rabbitmq:
+        host: "localhost"
+        port: 5672
+        username: "guest"
+        password: "guest"
+
+
 server:
     port: 9090
+
+management:
+    endpoint:
+        web:
+            exposure:
+                include: "*" # expose all actuator endpoints
