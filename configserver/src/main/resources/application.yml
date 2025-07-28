@@ -17,11 +17,11 @@ spring:
                     force-pull: true
                     # create webhooks on GitHub settings
                     # to test with local: use hookdeck
-    rabbitmq:
-        host: "localhost"
-        port: 5672
-        username: "guest"
-        password: "guest"
+#    rabbitmq:
+#        host: "localhost"
+#        port: 5672
+#        username: "guest"
+#        password: "guest"
 
 server:
     port: 8071
