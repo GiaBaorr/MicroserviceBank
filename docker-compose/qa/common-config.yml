@@ -11,8 +11,6 @@ services:
             resources:
                 limits:
                     memory: 700m
-        environment:
-            SPRING_RABBITMQ_HOST: "rabbitmq"
 
     # Base config for all services ref to config server
     microservice-configserver-config:

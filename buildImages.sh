@@ -20,7 +20,7 @@ for service in "${services[@]}"; do
     echo -e "\n${GREEN}Building Docker image for ${service}...${NC}"
     cd "./${service}" || exit
 
-    if docker build -t "${service}-mss:latest" .; then
+    if docker build -t "${service}-ms:latest" .; then
         echo -e "${GREEN}Docker build successful for ${service}${NC}"
     else
         echo -e "${RED}Docker build failed for ${service}${NC}"
